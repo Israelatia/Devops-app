@@ -1,5 +1,19 @@
-git init 
+name: Build My Docker Image
 
-git add . 
+on:
+  push:
+    branches: [ "main" ]
 
-git commit -m "git commit -m my first commit"
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Build the Docker image
+      run: docker build -t my-devops-app .
+
+    - name: Test the container
+      run: docker run my-devops-app
