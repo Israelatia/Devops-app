@@ -1,0 +1,22 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-app-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-runner
+  template:
+    metadata:
+      labels:
+        app: my-runner
+    spec:
+      containers:
+      - name: dev-ops
+        image: israelatia/devops-app:latest
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        ports:
+        - containerPort: 80
